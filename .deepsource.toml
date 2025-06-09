@@ -1,0 +1,7 @@
+version = 1
+
+test_patterns = ["zarr_adios2/tests/test_*.py"]
+
+[[analyzers]]
+name = "python"
+enabled = true

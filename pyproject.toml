@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=64.0.0", "setuptools_scm >= 7.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zarr-adios2"
+description = "ADIOS2 Zarr store implementation"
+readme = { file = "README.md", content-type = "text/markdown" }
+maintainers = [
+    { name = "Callan Gray", email = "cal.j.gray@gmail.com" }
+]
+requires-python = ">=3.8"
+dependencies = [
+    'zarr >= 3.0.0',
+    'adios2 >= 2.0.0',
+]
+dynamic = [
+  "version",
+]
+classifiers = [
+    'Development Status :: 2 - Pre-Alpha',
+    'Intended Audience :: Developers',
+    'Intended Audience :: Information Technology',
+    'Intended Audience :: Science/Research',
+    'License :: OSI Approved :: MIT License',
+    'Programming Language :: Python',
+    'Topic :: Software Development :: Libraries :: Python Modules',
+    'Operating System :: Unix',
+    'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.8',
+    'Programming Language :: Python :: 3.9',
+    'Programming Language :: Python :: 3.10',
+]
+license = { text = "MIT" }
+
+[project.urls]
+"Bug Tracker" = "https://github.com/calgray/zarr-adios2/issues"
+Changelog = "https://zarr.readthedocs.io/en/stable/release.html"
+Discussions = "https://github.com/calgray/zarr-adios2/discussions"
+Documentation = "https://zarr.readthedocs.io/"
+Homepage = "https://github.com/calgray/zarr-adios2"
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "pragma: ${PY_MAJOR_VERSION} no cover",
+]
+
+[tool.coverage.run]
+omit = [
+]
+
+[tool.setuptools]
+packages = ["zarr_adios2", "zarr_adios2.tests"]
+license-files = ["LICENSE.txt"]
+
+[tool.setuptools_scm]
+version_scheme = "guess-next-dev"
+local_scheme = "dirty-tag"
+write_to = "zarr_adios2/version.py"
+
+[tool.mypy]
+python_version = "3.8"
+ignore_missing_imports = true
+follow_imports = "silent"
+
+[tool.pytest.ini_options]
+doctest_optionflags = [
+    "NORMALIZE_WHITESPACE",
+    "ELLIPSIS", 
+    "IGNORE_EXCEPTION_DETAIL",
+]
+addopts = [
+    "--durations=10",
+]
+filterwarnings = [
+    "error:::zarr_adios2.*",
+    "ignore:PY_SSIZE_T_CLEAN will be required.*:DeprecationWarning",
+    "ignore:The loop argument is deprecated since Python 3.8.*:DeprecationWarning",
+]
